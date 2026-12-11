@@ -23,11 +23,11 @@
       "accent": "#1F7DFF",
       "kind": "installer",
       "platform": "Windows 10/11 · 64-bit",
-      "version": null,
-      "url": null,
-      "size": null,
-      "sha256": null,
-      "released": null
+      "version": "0.2.0",
+      "url": "https://github.com/kayombo-falcom/AppVault/releases/download/kaycast-v0.2.0/KayCast-Setup-0.2.0.exe",
+      "size": 27877633,
+      "sha256": "dc4c82291d00800dd91de82363d5ab904467d716b80f0b0b8c4a5c961d3023c3",
+      "released": "2026-12-11"
     }
   ]
 }
