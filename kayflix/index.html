@@ -16,12 +16,13 @@
   p { margin: 6px 0; color: var(--muted); }
   a { color: inherit; }
   .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; margin-top: 14px; border-radius: 999px; font-weight: 700; color: #fff; text-decoration: none; background: var(--accent, #FF5A36); }
+  [hidden] { display: none !important; }
   .note { margin-top: 22px; font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
 </style>
 </head>
 <body>
 <div class="box" data-app="kayflix">
-  <img id="icon" alt="">
+  <img id="icon" alt="" hidden>
   <h1 id="title">Getting your download…</h1>
   <p id="line">It will start in a moment.</p>
   <a class="btn" id="again" href="../" hidden>Click here if it didn’t start</a>
@@ -40,6 +41,7 @@
       const icon = document.getElementById('icon');
       icon.src = '../' + app.icon;
       icon.alt = app.name + ' icon';
+      icon.hidden = false;
       document.getElementById('title').textContent = 'Downloading ' + app.name + ' ' + app.version;
       document.getElementById('line').textContent = 'Your download is starting. Open the file when it finishes to install.';
       const again = document.getElementById('again');
