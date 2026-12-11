@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloading…</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0D0D14; --card: #16161F; --line: #242431; --text: #F5F1EA; --muted: #B4AFBD; }
+  @media (prefers-color-scheme: light) { :root { --bg: #F5F1EA; --card: #FFFFFF; --line: #E2DCD2; --text: #0D0D14; --muted: #4F4A58; } }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg); color: var(--text); font-family: Outfit, system-ui, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  .box { max-width: 460px; }
+  img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { margin: 18px 0 6px; font-size: 28px; font-weight: 800; }
+  p { margin: 6px 0; color: var(--muted); }
+  a { color: inherit; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; margin-top: 14px; border-radius: 999px; font-weight: 700; color: #fff; text-decoration: none; background: var(--accent, #FF5A36); }
+  .note { margin-top: 22px; font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+</style>
+</head>
+<body>
+<div class="box" data-app="kayflix">
+  <img id="icon" alt="">
+  <h1 id="title">Getting your download…</h1>
+  <p id="line">It will start in a moment.</p>
+  <a class="btn" id="again" href="../" hidden>Click here if it didn’t start</a>
+  <p class="note">“Windows protected your PC”? Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+  <p><a href="../">← All apps</a></p>
+</div>
+<script>
+  const id = document.querySelector('[data-app]').dataset.app;
+  fetch('../apps.json', { cache: 'no-cache' })
+    .then(r => r.json())
+    .then(data => {
+      const app = data.apps.find(a => a.id === id);
+      if (!app || !app.url) throw new Error('not released');
+      document.title = 'Downloading ' + app.name;
+      document.documentElement.style.setProperty('--accent', app.accent || '#FF5A36');
+      const icon = document.getElementById('icon');
+      icon.src = '../' + app.icon;
+      icon.alt = app.name + ' icon';
+      document.getElementById('title').textContent = 'Downloading ' + app.name + ' ' + app.version;
+      document.getElementById('line').textContent = 'Your download is starting. Open the file when it finishes to install.';
+      const again = document.getElementById('again');
+      again.href = app.url;
+      again.hidden = false;
+      window.location.href = app.url;
+    })
+    .catch(() => {
+      document.getElementById('title').textContent = 'Not available yet';
+      document.getElementById('line').textContent = 'This app has no download yet.';
+    });
+</script>
+</body>
+</html>
