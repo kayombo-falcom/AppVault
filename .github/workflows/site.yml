@@ -20,6 +20,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: site
@@ -85,9 +86,15 @@ jobs:
           git commit -m "Release $APP $VERSION"
           git push origin main
 
+      # Pages only deploys from main, not from a release tag: publish the
+      # updated page with a run on main.
+      - name: Publish the page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --ref main
+
   deploy:
-    needs: update
-    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
