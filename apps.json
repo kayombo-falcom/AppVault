@@ -9,11 +9,11 @@
       "accent": "#FF5A36",
       "kind": "installer",
       "platform": "Windows 10/11 · 64-bit",
-      "version": null,
-      "url": null,
-      "size": null,
-      "sha256": null,
-      "released": null
+      "version": "0.1.0",
+      "url": "https://github.com/kayombo-falcom/AppVault/releases/download/kayflix-v0.1.0/KayFlix-Setup-x64.exe",
+      "size": 39488968,
+      "sha256": "6dc312501e9d4a8fa7b99524fab1596389b2913318fe1d6dd2dbb25c011ff502",
+      "released": "2026-12-11"
     }
   ]
 }
