@@ -1,0 +1,104 @@
+# Keeps the AppVault download page in step with the releases.
+#
+# Publish a release whose tag is "<app id>-v<version>" (for example
+# "kayflix-v0.2.0") with the installer attached. This workflow then:
+#   1. checks the installer and works out its size and SHA-256,
+#   2. attaches SHA256SUMS.txt to the release,
+#   3. points the app's Download button and short link at the new version,
+#   4. publishes the page.
+# A push to main (for example a new app added to apps.json) republishes it too.
+name: Site
+
+on:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Record the new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$TAG" =~ ^([a-z0-9]+(-[a-z0-9]+)*)-v([0-9][0-9A-Za-z.+-]*)$ ]]; then
+            echo "::error::Tag '$TAG' must look like '<app id>-v<version>', for example kayflix-v0.2.0"
+            exit 1
+          fi
+          APP="${BASH_REMATCH[1]}"
+          VERSION="${BASH_REMATCH[3]}"
+          if ! jq -e --arg id "$APP" '.apps[] | select(.id == $id)' apps.json > /dev/null; then
+            echo "::error::No app with id '$APP' in apps.json. Add it there first."
+            exit 1
+          fi
+
+          ASSET=$(gh release view "$TAG" --json assets \
+            -q '[.assets[].name | select(test("\\.(exe|msi|msix|zip)$"; "i"))][0] // empty')
+          if [ -z "$ASSET" ]; then
+            echo "::error::Release $TAG has no installer (.exe, .msi, .msix or .zip) attached."
+            exit 1
+          fi
+
+          mkdir -p dl
+          gh release download "$TAG" --pattern "$ASSET" --dir dl
+          SHA=$(sha256sum "dl/$ASSET" | cut -d' ' -f1)
+          SIZE=$(stat -c %s "dl/$ASSET")
+          echo "$SHA  $ASSET" > dl/SHA256SUMS.txt
+          gh release upload "$TAG" dl/SHA256SUMS.txt --clobber
+
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ASSET}"
+          DATE=$(date -u +%Y-%m-%d)
+          jq --arg id "$APP" --arg v "$VERSION" --arg u "$URL" --arg s "$SHA" \
+             --argjson n "$SIZE" --arg d "$DATE" \
+             '(.apps[] | select(.id == $id)) |= (.version = $v | .url = $u | .sha256 = $s | .size = $n | .released = $d)' \
+             apps.json > apps.tmp && mv apps.tmp apps.json
+
+          # The app's short link: <site>/<app id>/ starts the newest download.
+          if [ ! -f "$APP/index.html" ]; then
+            mkdir -p "$APP"
+            sed "s/__APP_ID__/$APP/" _template/download.html > "$APP/index.html"
+          fi
+
+          rm -rf dl
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps.json "$APP/index.html"
+          git commit -m "Release $APP $VERSION"
+          git push origin main
+
+  deploy:
+    needs: update
+    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: pages
+        uses: actions/deploy-pages@v4
