@@ -52,8 +52,16 @@ jobs:
             exit 1
           fi
 
-          ASSET=$(gh release view "$TAG" --json assets \
-            -q '[.assets[].name | select(test("\\.(exe|msi|msix|zip)$"; "i"))][0] // empty')
+          # The installer may still be uploading when the release is
+          # published: wait up to 3 minutes for it.
+          ASSET=""
+          for attempt in $(seq 1 18); do
+            ASSET=$(gh release view "$TAG" --json assets \
+              -q '[.assets[] | select(.state == "uploaded") | .name | select(test("\\.(exe|msi|msix|zip)$"; "i"))][0] // empty')
+            [ -n "$ASSET" ] && break
+            echo "Waiting for the installer to finish uploading ($attempt/18)..."
+            sleep 10
+          done
           if [ -z "$ASSET" ]; then
             echo "::error::Release $TAG has no installer (.exe, .msi, .msix or .zip) attached."
             exit 1
