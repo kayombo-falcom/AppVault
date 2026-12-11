@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppVault · Apps by Hirorims Kayombo</title>
+<meta name="description" content="Official downloads for apps by Hirorims Kayombo.">
+<meta property="og:title" content="AppVault · Apps by Hirorims Kayombo">
+<meta property="og:description" content="Official downloads. One click, always the newest version.">
+<link rel="icon" href="icons/kayflix.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0D0D14; --card: #16161F; --line: #242431; --text: #F5F1EA; --muted: #B4AFBD; --faint: #8F8A9B; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #F5F1EA; --card: #FFFFFF; --line: #E2DCD2; --text: #0D0D14; --muted: #4F4A58; --faint: #6A6474; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Outfit, system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 20px 40px; }
+  header { text-align: center; margin-bottom: 40px; }
+  h1 { margin: 0; font-size: clamp(32px, 6vw, 48px); font-weight: 800; letter-spacing: -0.02em; }
+  header p { margin: 8px 0 0; color: var(--muted); font-size: 17px; }
+  .apps { display: flex; flex-direction: column; gap: 16px; }
+  .app { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; }
+  .app img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
+  .info { flex: 1 1 260px; min-width: 0; }
+  .info h2 { margin: 0; font-size: 22px; font-weight: 700; }
+  .info p { margin: 4px 0 0; color: var(--muted); }
+  .meta { margin-top: 6px; font-size: 14px; color: var(--faint); }
+  .get { display: flex; flex-direction: column; align-items: stretch; gap: 6px; flex: 0 0 auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 999px; font: 700 16px Outfit, system-ui, sans-serif; color: #fff; text-decoration: none; background: var(--accent, #FF5A36); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .btn[aria-disabled="true"] { background: var(--line); color: var(--faint); pointer-events: none; }
+  .note { margin-top: 36px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; color: var(--muted); font-size: 15px; }
+  .note strong { color: var(--text); }
+  footer { margin-top: 36px; text-align: center; color: var(--faint); font-size: 14px; }
+  footer a { color: inherit; }
+  .empty { text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>AppVault</h1>
+    <p>Official downloads for apps by Hirorims Kayombo.</p>
+  </header>
+
+  <section class="apps" id="apps" aria-live="polite">
+    <p class="empty">Loading apps…</p>
+  </section>
+
+  <div class="note">
+    <strong>“Windows protected your PC”?</strong> These apps are new and not code-signed yet, so Windows doesn’t recognise them.
+    Click <strong>More info</strong>, then <strong>Run anyway</strong>.
+  </div>
+
+  <footer>
+    <a href="https://hirorims.netlify.app">hirorims.netlify.app</a> ·
+    <a href="https://github.com/kayombo-falcom">GitHub</a> ·
+    <a href="https://github.com/kayombo-falcom/AppVault/issues/new">Report a problem</a>
+  </footer>
+</main>
+
+<template id="card">
+  <article class="app">
+    <img alt="">
+    <div class="info">
+      <h2></h2>
+      <p class="tagline"></p>
+      <div class="meta"></div>
+    </div>
+    <div class="get">
+      <a class="btn"></a>
+    </div>
+  </article>
+</template>
+
+<script>
+  const icon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg>';
+
+  function megabytes(bytes) {
+    return bytes ? (bytes / 1048576).toFixed(bytes > 104857600 ? 0 : 1) + ' MB' : '';
+  }
+
+  function card(app) {
+    const node = document.getElementById('card').content.cloneNode(true);
+    const img = node.querySelector('img');
+    img.src = app.icon;
+    img.alt = app.name + ' icon';
+    node.querySelector('h2').textContent = app.name;
+    node.querySelector('.tagline').textContent = app.tagline;
+    const btn = node.querySelector('.btn');
+    btn.style.setProperty('--accent', app.accent || '#FF5A36');
+    const meta = [];
+    if (app.kind === 'website') {
+      btn.href = app.url;
+      btn.textContent = 'Open ' + app.name;
+    } else if (app.url) {
+      // The app's short link always serves its newest version.
+      btn.href = app.id + '/';
+      btn.innerHTML = icon + ' Download';
+      btn.setAttribute('aria-label', 'Download ' + app.name + ' ' + app.version);
+      meta.push('v' + app.version);
+      if (app.size) meta.push(megabytes(app.size));
+    } else {
+      btn.textContent = 'Coming soon';
+      btn.setAttribute('aria-disabled', 'true');
+    }
+    if (app.platform) meta.push(app.platform);
+    node.querySelector('.meta').textContent = meta.join(' · ');
+    return node;
+  }
+
+  fetch('apps.json', { cache: 'no-cache' })
+    .then(r => r.json())
+    .then(data => {
+      const list = document.getElementById('apps');
+      list.textContent = '';
+      data.apps.forEach(app => list.appendChild(card(app)));
+    })
+    .catch(() => {
+      document.getElementById('apps').innerHTML =
+        '<p class="empty">Couldn’t load the list. <a href="https://github.com/kayombo-falcom/AppVault/releases">See all downloads</a>.</p>';
+    });
+</script>
+</body>
+</html>

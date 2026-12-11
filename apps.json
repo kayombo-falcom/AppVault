@@ -1,0 +1,19 @@
+{
+  "owner": "Hirorims Kayombo",
+  "apps": [
+    {
+      "id": "kayflix",
+      "name": "KayFlix",
+      "tagline": "Search, download and stream free movies. Watch while it downloads.",
+      "icon": "icons/kayflix.png",
+      "accent": "#FF5A36",
+      "kind": "installer",
+      "platform": "Windows 10/11 · 64-bit",
+      "version": null,
+      "url": null,
+      "size": null,
+      "sha256": null,
+      "released": null
+    }
+  ]
+}
