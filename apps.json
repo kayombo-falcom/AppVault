@@ -9,11 +9,11 @@
       "accent": "#FF5A36",
       "kind": "installer",
       "platform": "Windows 10/11 · 64-bit",
-      "version": "0.1.0",
-      "url": "https://github.com/kayombo-falcom/AppVault/releases/download/kayflix-v0.1.0/KayFlix-Setup-x64.exe",
-      "size": 39493512,
-      "sha256": "6dc4576b6962c570913b623a62aa76b9a143d2279283657bbbafdaacb8fe7c62",
-      "released": "2026-12-11"
+      "version": "0.2.1",
+      "url": "https://github.com/kayombo-falcom/AppVault/releases/download/kayflix-v0.2.1/KayFlix-Setup-x64.exe",
+      "size": 39672688,
+      "sha256": "800daba435698ea2b41fa0910bdcbdf9f1928f4b230200cdb392dbf15797f56c",
+      "released": "2026-12-16"
     },
     {
       "id": "kayflix-android",
