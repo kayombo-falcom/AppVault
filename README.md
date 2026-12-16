@@ -15,7 +15,7 @@ Each app also has a short link that starts its newest download straight away, fo
 1. **New app?** Add it to `apps.json` (id, name, tagline, icon, accent colour, platform) and its icon to `icons/`.
 2. On GitHub, **Releases → Draft a new release**.
 3. Tag: `<app id>-v<version>`, for example `kayflix-v0.2.0`. Title: `KayFlix 0.2.0`.
-4. Attach the installer (`.exe`, `.msi`, `.msix` or `.zip`) and publish.
+4. Attach the installer (`.exe`, `.msi`, `.msix`, `.zip` or Android `.apk`) and publish.
 
 The **Site** workflow then adds the checksum to the release, points the app's button and short link at the new version, and republishes the page. Nothing else to edit.
 

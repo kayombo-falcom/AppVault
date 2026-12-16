@@ -16,6 +16,20 @@
       "released": "2026-12-11"
     },
     {
+      "id": "kayflix-android",
+      "name": "KayFlix for Android",
+      "tagline": "Search, download and stream free movies on your phone. Watch while it downloads.",
+      "icon": "icons/kayflix.png",
+      "accent": "#FF5A36",
+      "kind": "installer",
+      "platform": "Android 7+ · 64-bit (arm64)",
+      "version": "0.1.0",
+      "url": "https://github.com/kayombo-falcom/AppVault/releases/download/kayflix-android-v0.1.0/KayFlix-0.1.0.apk",
+      "size": 51295364,
+      "sha256": "7b2d1daf6dc4d86ec525c5f904185f58e744a9a7d4496b63aed1059c18f76429",
+      "released": "2026-12-16"
+    },
+    {
       "id": "kaycast",
       "name": "KayCast",
       "tagline": "Live TV from around the world. Pick a country, pick a channel, and watch.",
