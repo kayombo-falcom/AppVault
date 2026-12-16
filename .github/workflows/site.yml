@@ -57,13 +57,13 @@ jobs:
           ASSET=""
           for attempt in $(seq 1 18); do
             ASSET=$(gh release view "$TAG" --json assets \
-              -q '[.assets[] | select(.state == "uploaded") | .name | select(test("\\.(exe|msi|msix|zip)$"; "i"))][0] // empty')
+              -q '[.assets[] | select(.state == "uploaded") | .name | select(test("\\.(exe|msi|msix|zip|apk)$"; "i"))][0] // empty')
             [ -n "$ASSET" ] && break
             echo "Waiting for the installer to finish uploading ($attempt/18)..."
             sleep 10
           done
           if [ -z "$ASSET" ]; then
-            echo "::error::Release $TAG has no installer (.exe, .msi, .msix or .zip) attached."
+            echo "::error::Release $TAG has no installer (.exe, .msi, .msix, .zip or .apk) attached."
             exit 1
           fi
 
