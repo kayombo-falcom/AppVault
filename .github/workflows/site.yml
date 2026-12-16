@@ -91,8 +91,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add apps.json "$APP/index.html"
-          git commit -m "Release $APP $VERSION"
-          git push origin main
+          if git diff --cached --quiet; then
+            echo "apps.json already lists this version."
+          else
+            git commit -m "Release $APP $VERSION"
+            git push origin main
+          fi
 
       # Pages only deploys from main, not from a release tag: publish the
       # updated page with a run on main.
