@@ -2,10 +2,13 @@
 
 Official downloads for apps by **Hirorims Kayombo**.
 
-### ➜ [Open the download page](https://kayombo-falcom.github.io/AppVault/)
+<p align="center">
+  <a href="https://kayombo-falcom.github.io/AppVault/">
+    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%20Download%20the%20apps-FF5A36?style=for-the-badge&labelColor=FF5A36" alt="Download the apps" height="56">
+  </a>
+</p>
 
-Each app also has a short link that starts its newest download straight away, for example
-**https://kayombo-falcom.github.io/AppVault/kayflix/**
+<p align="center"><b>Windows and Android installers, always the newest version.</b></p>
 
 ---
 
