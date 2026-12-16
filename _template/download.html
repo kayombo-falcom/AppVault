@@ -42,11 +42,20 @@
       icon.src = '../' + app.icon;
       icon.alt = app.name + ' icon';
       icon.hidden = false;
-      document.getElementById('title').textContent = 'Downloading ' + app.name + ' ' + app.version;
-      document.getElementById('line').textContent = 'Your download is starting. Open the file when it finishes to install.';
       const again = document.getElementById('again');
       again.href = app.url;
       again.hidden = false;
+      // A reload (or Back) must not start the same download again.
+      const nav = performance.getEntriesByType('navigation')[0];
+      if (nav && (nav.type === 'reload' || nav.type === 'back_forward')) {
+        document.title = app.name + ' ' + app.version;
+        document.getElementById('title').textContent = app.name + ' ' + app.version;
+        document.getElementById('line').textContent = 'Your download was started already. Check your Downloads folder.';
+        again.textContent = 'Download again';
+        return;
+      }
+      document.getElementById('title').textContent = 'Downloading ' + app.name + ' ' + app.version;
+      document.getElementById('line').textContent = 'Your download is starting. Open the file when it finishes to install.';
       window.location.href = app.url;
     })
     .catch(() => {
