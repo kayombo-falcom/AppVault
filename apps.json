@@ -3,7 +3,7 @@
   "apps": [
     {
       "id": "kayflix",
-      "name": "KayFlix",
+      "name": "KayFlix for Windows",
       "tagline": "Search, download and stream free movies. Watch while it downloads.",
       "icon": "icons/kayflix.png",
       "accent": "#FF5A36",
