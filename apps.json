@@ -23,10 +23,10 @@
       "accent": "#FF5A36",
       "kind": "installer",
       "platform": "Android 7+ · 64-bit (arm64)",
-      "version": "0.1.0",
-      "url": "https://github.com/kayombo-falcom/AppVault/releases/download/kayflix-android-v0.1.0/KayFlix-0.1.0.apk",
-      "size": 51295364,
-      "sha256": "7b2d1daf6dc4d86ec525c5f904185f58e744a9a7d4496b63aed1059c18f76429",
+      "version": "0.2.0",
+      "url": "https://github.com/kayombo-falcom/AppVault/releases/download/kayflix-android-v0.2.0/KayFlix-0.2.0.apk",
+      "size": 51360495,
+      "sha256": "55ca1340cf484cc54fb4a23fca8a2e5714c7b2e3fc630a829898044dc832c2ec",
       "released": "2026-12-16"
     },
     {
